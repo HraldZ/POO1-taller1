@@ -431,6 +431,52 @@ public class Main {
 		// menu analitico		
 		case 2:
 			System.out.println("");
+							System.out.println("");
+			// llamar a la funcion
+			System.out.println("Bienvenido al menu de analisis!");
+			System.out.println("");
+			System.out.println("1) Actividad más realizada");
+			System.out.println("2) Actividad más realizada por cada usuario");
+			System.out.println("3) Usuario con mayor procastinacion");
+			System.out.println("4) Ver todas las actividades");
+			System.out.println("5) Salir");
+			int intro4 = sc.nextInt() ;
+			while(intro4 <1 ||intro4>4 ) {
+				System.out.println("ERROR NUMERO NO VALIDO");
+				System.out.println("");
+				
+				System.out.println("Bienvenido al menu de analisis!");
+				System.out.println("");
+				System.out.println("1) Actividad más realizada");
+				System.out.println("2) Actividad más realizada por cada usuario");
+				System.out.println("3) Usuario con mayor procastinacion");
+				System.out.println("4) Ver todas las actividades");
+				System.out.println("5) Salir");
+				
+				 intro4 = sc.nextInt() ;
+				
+			}
+			
+			switch (intro4) {
+			case 1: {
+				
+				
+				
+				
+				
+				
+			}
+			case 2: 
+				
+			
+			case 3: 
+			
+			
+			case 4: 
+				
+				
+			
+			}
 			//llamar a la funcion
 			
 			
@@ -447,6 +493,14 @@ public class Main {
 			System.out.println("Terminando.");
 			// terminar todo
 			break;
+		default:
+			System.out.println("ERROR NUMERO NO VALIDO");
+			System.out.println("");
+			System.out.println("1) Menu de usuarios. ");
+			System.out.println("2) Menu de analisis. ");
+			System.out.println("3) Salir. ");
+
+			 intro = sc.nextInt();
 		}
 		sc.close();			
 	}
