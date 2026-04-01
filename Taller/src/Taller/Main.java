@@ -1,3 +1,4 @@
+
 package Taller;
 
 
@@ -17,22 +18,25 @@ import java.io.FileWriter;
 
 public class Main {
 
-	
-	// no terminado
-	public static void mod( String ruta2,  int intro3, String nuevoContenido) throws IOException {
+	public static void mod( String ruta2,  int linea, String nuevoContenido) throws IOException {
 		List<String> lineas = Files.readAllLines(Path.of(ruta2));
 		
-		 lineas.set(intro3 - 1, nuevoContenido);
+		 lineas.set(linea - 1, nuevoContenido);
 	        Files.write(Path.of(ruta2), lineas);
-	        System.out.println("Línea " +intro3 + " actualizada correctamente.");
+	        System.out.println("Línea " + linea + " actualizada correctamente.");
 	}
 	
-
-	
+	public static void modContraseña( String ruta,  int linea, String nuevaContraseña) throws IOException {
+		List<String> lineas = Files.readAllLines(Path.of(ruta));
+		
+		 lineas.set(linea - 1, nuevaContraseña);
+	        Files.write(Path.of(ruta), lineas);
+	        System.out.println("Contraseña actualizada correctamente.");
+	}
 	
 	public static String fechan(int dia, int mes, int año) {
-		
 		Scanner sc2 = new Scanner(System.in);
+		//dia
 		do{
 			System.out.print("Dia: ");
 			dia = sc2.nextInt();
@@ -40,7 +44,6 @@ public class Main {
 				System.out.println("Dia no valido, ingrese nuevamente.");
 			}
 		}while(dia >31 || dia <1);
-		
 		//Mes
 		do{
 			System.out.print("Mes: ");
@@ -53,18 +56,16 @@ public class Main {
 		do{
 			System.out.print("Año: ");
 			año = sc2.nextInt();
-			if (año >2026 || año <2000) {
+			if (año <2026|| año > 2028 ) {
 				System.out.println("Año no valido, ingrese nuevamente.");
 			}
 		}while(año >2026 || año <2000);
 		
 		String fechaNueva = dia + "/" + mes + "/" + año;
 		return fechaNueva;
-
 	}
 		
 	public static void main(String[] args) {
-		
 		//listas
 		String[] nombres = new String[300];
 		String[] fechas = new String[300];
@@ -73,6 +74,12 @@ public class Main {
 		
 		String[] usuarios = new String[100];
 		String[] contraseans = new String[100];
+		
+		String[] usuariosTotales = new String[3];
+		String[] contraseñasTotales = new String[3];
+		
+		int[] contadorUsuario = new int[300];
+		int contadorLinea = 1;
 		
 		int dia = 0;
 		int mes = 0;
@@ -85,14 +92,12 @@ public class Main {
 		String ruta2 = "src/registros.txt";
 		Scanner sc = new Scanner(System.in);
 		
-		
 		try (BufferedReader lector2 = new BufferedReader(new FileReader(ruta2))) {
 			String linea;
 			int cont = 0;
 			while ((linea = lector2.readLine()) != null) {
 				
-				String[] partes = linea.split(";");
-				
+				String[] partes = linea.split(";");	
 				String usuario2 = partes[0];
 				String fecha = partes[1];
 				int hora = Integer.valueOf(partes[2]);
@@ -106,11 +111,10 @@ public class Main {
 			}									
 		}catch (IOException e) {
 			System.out.println("ERROR" + e.getMessage());
-		}	
-		
+		}		
 		// Menu 1
 		System.out.println("1) Menu de usuarios. ");
-		System.out.println("2) Menu de anailis. ");
+		System.out.println("2) Menu de analisis. ");
 		System.out.println("3) Salir.");
 			
 		int intro = sc.nextInt();
@@ -120,43 +124,54 @@ public class Main {
 		case 1:
 			String nombreIngresado ;
 			String contraseñaIngresada ;
+			
 			do{	
+				String ruta = "src/usuarios.txt";
+				
 				System.out.print("Usuario: ");
 				nombreIngresado = sc.nextLine();
 				
 				System.out.print("Contraseña: ");
 				contraseñaIngresada = sc.nextLine();
 				System.out.println(" ");
-				String ruta = "src/usuarios.txt";
+				
 				valido = false;
 				
+				
+				
+				//ARREGLAR, SOLO LEE EL PRIMER NOMBRE.....
 				try (BufferedReader lector = new BufferedReader(new FileReader(ruta))) {
 					String linea;
+					int i = 1;
 					while ((linea = lector.readLine()) != null) {
 						
 						String[] partes = linea.split(";");
 						String usuario = partes[0];
 						String contrasena = partes[1];			
 						
-						if (usuario.equals(nombreIngresado) && contrasena.equals(contraseñaIngresada)) {
-							valido = true;
-							break;
-						}else {
-							System.out.println("Incorrecto");
-							break;
-						}	
+						usuariosTotales[i] = usuario;
+						contraseñasTotales[i] = contrasena;
+							
 					}
 				}catch (IOException e) {
 					System.out.println("ERROR" + e.getMessage());
 				}	
+				
+				
+			
+				
+				
 			}while (!valido);
+			
+			
+			
+			
 			
 			if (valido) {
 				int intro2 = 0;
 				
 				try {
 					while (intro2 != 5) {
-						
 						System.out.printf("Bienvenido %s",nombreIngresado);
 						System.out.println(" ");
 						System.out.println("1) Registrar actividad.");
@@ -174,7 +189,6 @@ public class Main {
 							System.out.println("Ingrese nuevo registro de actividad: ");
 							System.out.println("Ingrese fecha.... ");
 							String fechaNueva = fechan(dia,mes,año);	
-							
 							do{
 								System.out.print("Duracion (Horas): ");
 								hora3 = sc.nextInt();
@@ -182,7 +196,6 @@ public class Main {
 									System.out.println("Hora no valida, ingrese nuevamente.");
 								}
 							}while(hora3 >24 || hora3 <1);
-							
 							
 							sc.nextLine();
 							System.out.print("Ingrese tipo de actividad: ");
@@ -198,16 +211,15 @@ public class Main {
 							break;										
 
 						case 2:
+
 							System.out.println("Cual actividad deseas modificar? ");
 							System.out.println("0) Regresar.");
-							int contadorLinea = 1;
-							
-							int[] contadorUsuario = new int[300];
+														
 							try (BufferedReader lector2 = new BufferedReader(new FileReader(ruta2))) {
 								String linea;
 								int cont = 1;
 								while ((linea = lector2.readLine()) != null) {		
-									if (linea.contains(nombreIngresado)) {										
+									if (linea.contains(nombreIngresado) || linea.contains("Disponible")) {										
 										System.out.println(cont + ")" + linea);	
 										contadorUsuario[cont] = contadorLinea;
 										cont++;
@@ -238,9 +250,9 @@ public class Main {
 									
 								// regresar
 								case 0:
-									//devuelve al menu 2
 									intro3 = 0;
-									break;									
+									break;
+									
 								// fecha
 								case 1:
 									System.out.println("Ingrese fecha nueva formato dia/mes/año: ");
@@ -290,20 +302,46 @@ public class Main {
 						intro2 = 0;
 						break;
 						
-						
 						//3) eliminar actividad	
 						case 3:
-							break;
+							contadorUsuario = new int [300];
+							contadorLinea = 1;
 							
+							try (BufferedReader lector2 = new BufferedReader(new FileReader(ruta2))) {
+								String linea;
+								int cont = 1;
+								while ((linea = lector2.readLine()) != null) {		
+									if (linea.contains(nombreIngresado) ){										
+										System.out.println(cont + ")" + linea);	
+										contadorUsuario[cont] = contadorLinea;
+										cont++;
+										contadorLinea++;
+									}else {							
+										contadorLinea++;			
+									}
+								}
+							}catch (IOException e) {
+									System.out.println("ERROR" + e.getMessage());
+							}	
+							System.out.println("Que linea desea eliminar?...");
+							int lineaEliminar = sc.nextInt();
+							int lineaTxt = contadorUsuario[lineaEliminar];
+							String nuevoContenido = "Disponible;...;0;....";
+							actividades[lineaTxt-1] = "....";
+							mod(ruta2, contadorUsuario[lineaEliminar], nuevoContenido);
+							
+							break;
 							
 						// cambiar contraseña	
 						case 4:
-							sc.nextLine();
+							String ruta = "src/usuarios.txt";
+							
 							System.out.print("Ingrese nueva contraseña: ");
 							String nuevaContraseña = sc.nextLine();
+							String nuevaContraseñaUsuario = nombreIngresado +";" + nuevaContraseña;
+							modContraseña(ruta,1,nuevaContraseñaUsuario);
 							
 							break;
-							
 						case 5:
 							valido = false;
 							break;
@@ -313,27 +351,17 @@ public class Main {
 						}					
 					}
 				}catch (Exception e) {
-					
 					System.out.println(e.getMessage());
 				}			 
 			}
-			
-			
-		// menu analitico		
+			break;
+				
 		case 2:
-			System.out.println("");
-			System.out.println("Bienvenido al menu de analisis!");
-			System.out.println("");
-			System.out.println("1) Actividad más realizada");
-			System.out.println("2) Actividad más realizada por cada usuario");
-			System.out.println("3) Usuario con mayor procastinacion");
-			System.out.println("4) Ver todas las actividades");
-			System.out.println("5) Salir");
+			//Menu analitico
 			int intro4 = sc.nextInt() ;
-			while(intro4 <1 ||intro4>4 ) {
-				System.out.println("ERROR NUMERO NO VALIDO");
+			while(intro4 >= 1 ||intro4 <= 5 ) {
+				
 				System.out.println("");
-
 				System.out.println("Bienvenido al menu de analisis!");
 				System.out.println("");
 				System.out.println("1) Actividad más realizada");
@@ -341,14 +369,34 @@ public class Main {
 				System.out.println("3) Usuario con mayor procastinacion");
 				System.out.println("4) Ver todas las actividades");
 				System.out.println("5) Salir");
-				
-				 intro4 = sc.nextInt() ;
-				
+			
+				switch (intro4) {
+					case 1:
+						System.out.println("Actividad más realizada");
+					
+						
+						
+					case 2:
+						System.out.println("Actividad más realizada por cada usuario: ");
+						// funcion
+						
+						
+					case 3:
+						System.out.println("Usuario con mayor procastinacion");
+						// usuario con mas horas
+						
+						
+					case 4:
+						System.out.println("Ver todas las actividades");
+						// actividades sin repetir
+						
+					case 5:
+						System.out.println("Saliendo....");
+						
+					default:
+						System.out.println("Opcion Invalida");
+				}
 			}
-			
-			
-			
-			
 		case 3:
 			System.out.println("Terminando.");
 			// terminar todo
@@ -356,12 +404,7 @@ public class Main {
 		
 		default:
 			System.out.println("Opcion Invalida.....");
-			System.out.println("");
-			System.out.println("1) Menu de usuarios. ");
-			System.out.println("2) Menu de analisis. ");
-			System.out.println("3) Salir. ");
-
-			 intro = sc.nextInt();
+			
 		}
 		sc.close();			
 	}
