@@ -1,6 +1,9 @@
 
 package Taller;
 
+//Joan Zambra- 21.886.975-0 - ICCI.
+//Fernando Herrera- 22.057.550-0 - ICCI.
+
 
 
 import java.io.FileReader;
