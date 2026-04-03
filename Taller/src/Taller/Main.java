@@ -459,7 +459,11 @@ public class Main {
 				case 1:
 					// Actividad más realizada usando burbuja (del Doc 1)
 					burbuja(actunicas0, horasacumuladas0, totalunicos0);
+					if (actunicas0[0] != null) {
 					System.out.println("Actividad más realizada: " + actunicas0[0] + " -> " + horasacumuladas0[0] + " horas");
+					}else {
+						System.out.println("Archivo de texto vacio");
+					}
 					break;
 
 				case 2:
@@ -544,39 +548,90 @@ public class Main {
 							
 						}
 						burbuja(actunicas1, horasacumuladas1, totalunicos1);
-						System.out.println(usuariosTotales[u] + "----> " +actunicas1[0] + "-----> " + horasacumuladas1[0]);
+						if( actunicas1[0] != null) {
+							System.out.println(usuariosTotales[u] + "----> " +actunicas1[0] + "-----> " + horasacumuladas1[0]);
+						} else {
+							System.out.println("No hay archivo de texto ");
+						}
+
+					}
+					break;
+
+				case 3:
+					//lectura para sacar usuarios totales
+					 ruta = "src/usuarios.txt";
+					try (BufferedReader lector = new BufferedReader(new FileReader(ruta))) {
+						String linea;
+						int i = 0;
+						while ((linea = lector.readLine()) != null) {
+							String[] partes = linea.split(";");
+							String usuario = partes[0];
+							usuariosTotales[i] = usuario;
+							i++;
+						}
+					}catch(Exception e) {
+						System.out.println("Error" + e.getMessage());
 					}
 					
 					
 					
+					int[] horastotAn = new int[300] ;
+					String[] actotAn = new String[300]; 
+					String[] nombretotAn = new String[300]; 
+					String[] nombreacumulado = new String[300];
+					int[] horasacumuladas = new int[300];
+					 lineastot = 0;
 					
-					
-					
-					
-					
-					
-					
-					
-					
-					
-					
-					
-					
-					
-					
-					
-					
-					break;
-
-				case 3:
 					System.out.println("Usuario con mayor procastinacion");
-					// usuario con mas horas - pendiente
+					//lectura de archivos para ver el usuario con mayor procrastinacion
+					try (BufferedReader lector2 = new BufferedReader(new FileReader(ruta2))) {
+						String linea;
+
+						int cont = 0;
+						while ((linea = lector2.readLine()) != null) {
+							String[] partes = linea.split(";") ;
+							String nombreAn = partes[0];
+							String actvAn = partes[3];
+							int horasAn = Integer.valueOf(partes[2]);
+							horastotAn[cont] = horasAn ;
+							nombretotAn[cont] = nombreAn ;
+							actotAn[cont] = actvAn;
+							cont++;
+							lineastot=cont;
+						}
+							int usuarioscant = usuariosTotales.length;
+							
+							for(int i = 0 ; i < usuarioscant;i++ ) {
+								for(int l = 0 ; l < lineastot ; l++) {
+									if(usuariosTotales[i].equals(nombretotAn[l])) {
+										nombreacumulado[i] = usuariosTotales[i] ;
+										horasacumuladas[i] += horastotAn[l];
+										
+										
+									
+									}
+									
+								}
+							}
+							burbuja(nombreacumulado, horasacumuladas, usuarioscant);
+							if (nombreacumulado[0] != null) {
+								System.out.println("La persona que mas procrastino fue " + nombreacumulado[0] + " Con " + horasacumuladas[0] + " Horas ");
+							}else {
+								System.out.println("la lista de texto esta vacia");
+							}
+					
+						
+					}catch (Exception e) {
+						System.out.println("error" + e.getMessage());
+					}
+
 					break;
 
 				case 4:
 					System.out.println("Ver todas las actividades");
-					// actividades sin repetir (del Doc 1)
+					// actividades sin repetir 
 					for (int i = 0; i < totalunicos0; i++) {
+						
 						System.out.println((i + 1) + ") " + actunicas0[i]);
 					}
 					break;
