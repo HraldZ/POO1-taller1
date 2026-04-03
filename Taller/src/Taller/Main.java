@@ -63,7 +63,7 @@ public class Main {
 		return fechaNueva;
 	}
 
-	// Método burbuja del Doc 1
+	// Método burbuja 
 	public static void burbuja(String[] nombres, int[] horas, int total) {
 		for (int i = 0; i < total - 1; i++) {
 			for (int j = 0; j < total - 1 - i; j++) {
@@ -203,7 +203,7 @@ public class Main {
 			String contraseñaIngresada;
 			String ruta = "src/usuarios.txt";
 
-			// Lectura de usuarios ANTES del do-while (del Doc 2)
+			// Lectura de usuarios ANTES del do-while 
 			try (BufferedReader lector = new BufferedReader(new FileReader(ruta))) {
 				String linea;
 				int i = 0;
@@ -219,7 +219,7 @@ public class Main {
 				System.out.println("ERROR" + e.getMessage());
 			}
 
-			// Validación de login con comparación correcta (del Doc 2)
+			// Validación de login con comparación correcta 
 			do {
 				System.out.print("Usuario: ");
 				nombreIngresado = sc.nextLine();
@@ -442,7 +442,7 @@ public class Main {
 			break;
 
 		case 2:
-			// Menu analítico (estructura del Doc 2 con while, contenido funcional del Doc 1)
+			// Menu analítico 
 			System.out.println("");
 			System.out.println("Bienvenido al menu de analisis!");
 			System.out.println("");
@@ -457,7 +457,7 @@ public class Main {
 			while (intro4 != 5) {
 				switch (intro4) {
 				case 1:
-					// Actividad más realizada usando burbuja (del Doc 1)
+					// Actividad más realizada usando burbuja 
 					burbuja(actunicas0, horasacumuladas0, totalunicos0);
 					if (actunicas0[0] != null) {
 					System.out.println("Actividad más realizada: " + actunicas0[0] + " -> " + horasacumuladas0[0] + " horas");
