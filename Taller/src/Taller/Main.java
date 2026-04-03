@@ -9,6 +9,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Scanner;
+
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
@@ -106,9 +107,9 @@ public class Main {
 		Scanner sc = new Scanner(System.in);
 
 		// Arrays para actividades únicas y horas acumuladas
-		String[] actunicas = new String[300];
-		int[] horasacumuladas = new int[300];
-		int totalUnicos = 0;
+		String[] actunicas0 = new String[300];
+		int[] horasacumuladas0 = new int[300];
+		int totalunicos0 = 0;
 
 		// Lectura inicial del archivo de registros
 		try (BufferedReader lector2 = new BufferedReader(new FileReader(ruta2))) {
@@ -133,17 +134,17 @@ public class Main {
 
 				if (!usuario2.equals(disp)) {
 					boolean encontrado = false;
-					for (int i = 0; i < totalUnicos; i++) {
-						if (actunicas[i].equals(actividad)) {
-							horasacumuladas[i] += hora;
+					for (int i = 0; i < totalunicos0; i++) {
+						if (actunicas0[i].equals(actividad)) {
+							horasacumuladas0[i] += hora;
 							encontrado = true;
 							break;
 						}
 					}
 					if (!encontrado) {
-						actunicas[totalUnicos] = actividad;
-						horasacumuladas[totalUnicos] = hora;
-						totalUnicos++;
+						actunicas0[totalunicos0] = actividad;
+						horasacumuladas0[totalunicos0] = hora;
+						totalunicos0++;
 					}
 				}
 				
@@ -457,11 +458,14 @@ public class Main {
 				switch (intro4) {
 				case 1:
 					// Actividad más realizada usando burbuja (del Doc 1)
-					burbuja(actunicas, horasacumuladas, totalUnicos);
-					System.out.println("Actividad más realizada: " + actunicas[0] + " -> " + horasacumuladas[0] + " horas");
+					burbuja(actunicas0, horasacumuladas0, totalunicos0);
+					System.out.println("Actividad más realizada: " + actunicas0[0] + " -> " + horasacumuladas0[0] + " horas");
 					break;
 
 				case 2:
+					
+
+					
 					System.out.println("Actividad más realizada por cada usuario: ");
 					
 					
@@ -502,37 +506,45 @@ public class Main {
 							actotal[cont] = actividad;
 							Nombreact[cont] = usuario2;
 							Horastot[cont] = horas1;
-							lineastot = cont;
 							cont++;
+							lineastot = cont;
+
 						}
 					}catch (Exception e) {
 						System.out.println("ERROR" + e.getMessage());
 					}
 					int Usutotal= usuariosTotales.length;
 					for (int u = 0; u<Usutotal;u++) {
-						int Totalunicos=0;
+						String[] actunicas1 = new String[300];
+						int[] horasacumuladas1 = new int[300];
+						int totalunicos1=0;
+
+
 						for(int l=0;l<lineastot;l++) {
 							if(usuariosTotales[u].equals(Nombreact[l])) {
 								boolean encontrado = false;
-								for (int i = 0; i < totalUnicos; i++) {
-									if (actunicas[i].equals(actotal[l])) {
-										horasacumuladas[i] += Horastot[l];
+								
+								for (int i = 0; i < totalunicos1; i++) {
+
+									if (actunicas1[i].equals(actotal[l])) {
+										horasacumuladas1[i] += Horastot[l];
 										encontrado = true;
 										break;
-
+									
 									
 									}
-									if (!encontrado) {
-										actunicas[Totalunicos] = actotal[l];
-										horasacumuladas[Totalunicos] = Horastot[l];
-										Totalunicos++;
-									}
+
+								}
+								if (!encontrado) {
+									actunicas1[totalunicos1] = actotal[l];
+									horasacumuladas1[totalunicos1] = Horastot[l];
+									totalunicos1++;
 								}
 							}
 							
 						}
-						burbuja(actunicas, horasacumuladas, Totalunicos);
-						System.out.println(usuariosTotales[u] + "----> " +actunicas[0] + "-----> " + horasacumuladas[0]);
+						burbuja(actunicas1, horasacumuladas1, totalunicos1);
+						System.out.println(usuariosTotales[u] + "----> " +actunicas1[0] + "-----> " + horasacumuladas1[0]);
 					}
 					
 					
@@ -564,8 +576,8 @@ public class Main {
 				case 4:
 					System.out.println("Ver todas las actividades");
 					// actividades sin repetir (del Doc 1)
-					for (int i = 0; i < totalUnicos; i++) {
-						System.out.println((i + 1) + ") " + actunicas[i]);
+					for (int i = 0; i < totalunicos0; i++) {
+						System.out.println((i + 1) + ") " + actunicas0[i]);
 					}
 					break;
 
