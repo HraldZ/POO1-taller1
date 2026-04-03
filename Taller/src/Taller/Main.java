@@ -126,49 +126,43 @@ public class Main {
 		
 		case 1:
 			String nombreIngresado ;
-			String contraseñaIngresada ;
+			String contraseñaIngresada  ;
+			String ruta = "src/usuarios.txt";
 			
+			try (BufferedReader lector = new BufferedReader(new FileReader(ruta))) {
+				String linea;
+				int i = 0;
+				while ((linea = lector.readLine()) != null) {
+
+					String[] partes = linea.split(";");
+					String usuario = partes[0];
+					String contrasena = partes[1];	
+					
+					usuariosTotales[i] = usuario;
+					contraseñasTotales[i] = contrasena;
+					i++;						
+				}			
+			}catch (IOException e) {
+				System.out.println("ERROR" + e.getMessage());
+			}	
+		
 			do{	
-				String ruta = "src/usuarios.txt";
-				
+					
 				System.out.print("Usuario: ");
 				nombreIngresado = sc.nextLine();
-				
+
 				System.out.print("Contraseña: ");
 				contraseñaIngresada = sc.nextLine();
 				System.out.println(" ");
-				
-				valido = false;
-				
-				
-				
-				//ARREGLAR, SOLO LEE EL PRIMER NOMBRE.....
-				try (BufferedReader lector = new BufferedReader(new FileReader(ruta))) {
-					String linea;
-					int i = 1;
-					while ((linea = lector.readLine()) != null) {
-						
-						String[] partes = linea.split(";");
-						String usuario = partes[0];
-						String contrasena = partes[1];			
-						
-						usuariosTotales[i] = usuario;
-						contraseñasTotales[i] = contrasena;
-							
-					}
-				}catch (IOException e) {
-					System.out.println("ERROR" + e.getMessage());
-				}	
-				
-				
-			
-				
-				
+					
+				for (int a = 0 ; a <= 2; a++) {
+		
+					if (usuariosTotales[a].equals(nombreIngresado) && contraseñasTotales[a].equals(contraseñaIngresada )){
+						valido = true;
+						break;
+					}	
+				}	 					
 			}while (!valido);
-			
-			
-			
-			
 			
 			if (valido) {
 				int intro2 = 0;
